@@ -1,68 +1,91 @@
-.landing {
-    height: 100vh;
-    overflow: hidden;
-    .landing-bg {
-        position: absolute;
-        overflow: hidden;
-        top: 50%;
-        transform: translateY(-50%);
-        height: 400px;
-        width: 1920px;
-        z-index: -1;
-
-        .bg-track {
-            display: flex;
-            height: 100%;
-            width: 100%;
-            animation: marquee 40s linear infinite alternate;
-            will-change: transform;
-            gap: 2rem;
-            div {
-                position: relative;
-                flex:0 0 25%;
-                height: 100%;
-                object-fit: cover;
-                overflow: hidden;
-                >img {
-                    width: 100%;
-                    height: 100%;
-                }
-                
-                &::after{
-                    content:"";
-                    position: absolute;
-                    width: 100%;
-                    height: 100%;
-                    background-color: #00000065;
-                    display: block;
-                    z-index: 0;
-                    top:0;
-                    left: 0;
-                }
-            }
-        }
-    }
-    .inner {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-        .btn.intro {
-            position: absolute;
-            top:50%;
-            left:100px
-        }
-    }
+@font-face {
+  font-family: 'RIDIBatang';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
 }
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-@keyframes marquee {
-    0% {
-        transform: translateX(0);
+.landing {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+
+  &__photo1 {
+    position: absolute;
+    top: -8%;
+    left: -8%;
+    width: 42%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &__center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    z-index: 2;
+  }
+
+  &__title {
+    font-family: 'RIDIBatang', serif;
+    font-size: 5rem;
+    margin: 0;
+    line-height: 1;
+    filter: url('#texture');
+
+    &--main {
+      color: #4B4038;
     }
 
-    100% {
-        transform: translateX(-50%);
+    &--dot {
+      color: #8D6E63;
+    }
+  }
+
+  &__btn {
+    font-family: 'RIDIBatang', serif;
+    font-size: 1.1rem;
+    color: #4B4038;
+    background: #D6C6B0;
+    border: none;
+    border-radius: 50px;
+    padding: 0.75rem 3.5rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.05em;
+
+    &:hover {
+      background: #c9b89f;
+      transform: translateY(-1px);
     }
 
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &__diary {
+    position: absolute;
+    bottom: -8%;
+    right: -8%;
+    width: 42%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
+  }
 }

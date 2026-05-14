@@ -96,3 +96,31 @@ export const logout = async () => {
 
     return data
 }
+
+export const changePassword = async (payload) => {
+    const response = await fetch(`${BASE_URL}/auth/me`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify(payload)
+    })
+    const data = await response.json().catch(() => null)
+    if (!response.ok) {
+        throw new Error(data?.message || "비밀번호 변경 실패")
+    }
+    return data
+}
+
+export const deleteAccount = async () => {
+    const response = await fetch(`${BASE_URL}/auth/me`, {
+        method: "DELETE",
+        credentials: "include"
+    })
+    const data = await response.json().catch(() => null)
+    if (!response.ok) {
+        throw new Error(data?.message || "회원 탈퇴 실패")
+    }
+    return data
+}

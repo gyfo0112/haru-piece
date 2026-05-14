@@ -12,6 +12,7 @@ import PostEdit from '../pages/posts/PostEdit'
 import PostCreate from '../pages/posts/PostCreate'
 import PostDetail from '../pages/posts/PostDetail'
 import Setting from '../pages/setting/Setting'
+import KakaoCallback from '../pages/auth/KakaoCallback'
 import Profile from '../pages/profile/Profile'
 export const router = createBrowserRouter([
   {
@@ -20,7 +21,8 @@ export const router = createBrowserRouter([
     children: [
       { path: '/', element: <Landing /> },
       { path: '/login', element: <Login /> },
-      { path: '/signup', element: <Signup /> }
+      { path: '/signup', element: <Signup /> },
+      { path: '/oauth/kakao/callback', element: <KakaoCallback /> },
     ]
   }, {
     // 보호영역

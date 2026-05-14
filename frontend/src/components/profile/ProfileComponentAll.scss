@@ -1,94 +1,270 @@
-@use "@/styles/variables" as *;
+@font-face {
+  font-family: "RIDIBatang";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
 
+.profile-card {
+  flex: 1;
+  border: 1px solid #E8E0D5;
+  border-radius: 8px;
+  padding: 1.5rem;
+  background: #fff;
+  box-shadow: 2px 4px 14px rgba(75, 64, 56, 0.08);
 
-.profile-card{
-    flex:1;
-    border: 1px solid $gray-200;
-    border-radius: $r-lg;
-    padding: $space-xl;
+  /* 프로필 이름 카드 */
+  &.profile-name-wrap {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.6rem;
 
+    .profile-icon-wrap {
+      width: 90px;
+      height: 90px;
+      background: #D6C6B0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #4B4038;
+      text-transform: uppercase;
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: "RIDIBatang", serif;
+      box-shadow: 0 2px 8px rgba(75, 64, 56, 0.12);
+    }
 
-    &.profile-name-wrap{
-        text-align: center;
+    .profile-name {
+      font-family: "RIDIBatang", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #4B4038;
+    }
+
+    .role {
+      font-size: 0.8rem;
+      color: #8D6E63;
+    }
+
+    .badge {
+      background: rgba(214, 198, 176, 0.25);
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      line-height: 1.6;
+      border-radius: 20px;
+      color: #4B4038;
+      font-size: 0.72rem;
+      border: 1px solid #E8E0D5;
+    }
+  }
+
+  /* 활동 요약 */
+  h4 {
+    font-family: "RIDIBatang", serif;
+    font-size: 1rem;
+    color: #4B4038;
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+
+  .profile-activity-list {
+    border-top: 1px dashed #E8E0D5;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    list-style: none;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.4rem 0;
+
+      .activity-label {
         display: flex;
         align-items: center;
-        flex-direction: column;
-        gap: $space-md;
-        .profile-icon-wrap{
-            width: 120px;
-            height: 120px;
-            background-color: $purple;
-            align-content: center;
-            border-radius: $r-pill;
-            color:$fg;
-            text-transform: uppercase;
-            font-size: $text-2xl;
+        gap: 0.4rem;
+        font-size: 0.85rem;
+        color: #4B4038;
+
+        img {
+          width: 16px;
+          height: 16px;
+          filter: sepia(1) saturate(0.3) hue-rotate(-10deg) brightness(0.8);
         }
-        .profile-name{
-            font-size: $text-xl;
-            font-weight: $fw-bold;
+      }
+
+      .activity-value {
+        font-size: 0.85rem;
+        color: #8D6E63;
+
+        span {
+          color: #4B4038;
+          font-weight: 700;
         }
-        .role {
-            color:$gray-400
-        }
-        .badge {
-            background-color: $purple-3;
-            display: inline-block;
-            padding:0 $space-md;
-            line-height: 2;
-            border-radius: $r-pill;
-            color:$purple-2
-        }
+      }
     }
 
+    li + li {
+      margin-top: 0.3rem;
+      border-top: 1px dotted #f0e8dc;
+      padding-top: 0.7rem;
+    }
+  }
 
-    .profile-activity-list{
-        border-top: 1px solid $gray-200;
-        margin-top:$space-md;
-        padding-top:$space-md;
-        li{
-            display: flex;
-            justify-content: space-between;
+  /* 프로필 기본 정보 */
+  &.profile-base {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
 
-            .activity-label {
-                display: flex;
-                align-items: center;
-                gap: $space-sm;
-                // background-color: $gray-100;
-            }
-            .activity-value{
-                span {
-                    color:$purple;
-                    font-weight: $fw-bold;
-                }
-            }
-        }
-        li+li {
-            margin-top: $space-md;
-        }
+    .profile-info,
+    .profile-info-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
     }
 
-    &.profile-base{
-        display: flex;
-        flex-direction: column;
-        gap: $space-md;
+    label {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      font-family: "RIDIBatang", serif;
+      font-size: 0.9rem;
+      color: #4B4038;
+      font-weight: 700;
 
-        label {
-            display: flex;
-            gap: $space-md;
-            flex:1
-        }
-        .input-field{
-            background-color: $gray-50;
-            color:$gray-700;
-            border-radius: $r-xs;
-            border: 1px solid $gray-200;
-        }
-        .btn-wrap {
-            display: flex;
-            gap: $space-md;
-            justify-content: flex-end;
-        }
-
+      img {
+        width: 16px;
+        height: 16px;
+        filter: sepia(1) saturate(0.3) hue-rotate(-10deg) brightness(0.8);
+      }
     }
+
+    .input-field {
+      background: #f7f2ea;
+      color: #4B4038;
+      border-radius: 6px;
+      border: 1px solid #E8E0D5;
+      font-family: "RIDIBatang", serif;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.7rem;
+
+      &:disabled {
+        opacity: 0.7;
+        cursor: default;
+      }
+
+      &:not(:disabled):focus {
+        border-color: #8D6E63;
+      }
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: #6d5548;
+      margin: 0.2rem 0 0 0;
+      padding-left: 0.2rem;
+    }
+
+    .btn-wrap {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: flex-end;
+      margin-top: 0.5rem;
+      border-top: 1px dashed #E8E0D5;
+      padding-top: 1rem;
+
+      .btn {
+        font-family: "RIDIBatang", serif;
+        border-radius: 20px;
+        font-size: 0.85rem;
+      }
+
+      .edit, .primary {
+        color: #FDFCF6 !important;
+        background: #4B4038 !important;
+        padding: 0.5rem 2rem !important;
+        white-space: nowrap !important;
+        min-width: fit-content !important;
+        width: auto !important;
+        display: inline-flex !important;
+
+        &:hover { background: #8D6E63 !important; }
+      }
+
+      .save {
+        color: #FDFCF6;
+        background: #4B4038;
+        padding: 0.5rem 1.5rem;
+
+        &:hover { background: #8D6E63; }
+      }
+
+      .cancel {
+        color: #8D6E63;
+        background: transparent;
+        border: 1px solid #D6C6B0;
+        padding: 0.5rem 1.5rem;
+
+        &:hover {
+          background: rgba(214, 198, 176, 0.2);
+          border-color: #8D6E63;
+        }
+      }
+    }
+  }
+}
+
+
+/* 이메일 인증 상태 */
+.profile-base .profile-info-field > div {
+  font-family: "RIDIBatang", serif;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  display: inline-block;
+  width: fit-content;
+  margin-top: 0.2rem;
+}
+
+/* 뒤로가기 버튼 */
+.btn.back {
+  font-family: "RIDIBatang", serif;
+  color: #8D6E63 !important;
+  border: 1px solid #D6C6B0 !important;
+  border-radius: 20px !important;
+  font-size: 0.82rem !important;
+  padding: 0.35rem 1rem !important;
+  background: transparent !important;
+
+  &:hover {
+    background: rgba(214, 198, 176, 0.2) !important;
+    border-color: #8D6E63 !important;
+  }
+
+  img { display: none; }
+}
+
+
+/* 프로필 인풋 그룹 */
+.profile-base .input-group {
+  width: 100%;
+
+  .input-wrapper {
+    width: 100%;
+  }
+
+  .input-field {
+    width: 100%;
+    background: #f7f2ea !important;
+    color: #4B4038 !important;
+    border-radius: 6px !important;
+    border: 1px solid #E8E0D5 !important;
+    font-family: "RIDIBatang", serif !important;
+    font-size: 0.9rem !important;
+    padding: 0.5rem 0.7rem !important;
+  }
 }

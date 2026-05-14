@@ -1,100 +1,112 @@
-@use "@/styles/variables" as *;
-
 .tags {
     display: flex;
-    gap: $space-sm;
-    margin-top: $space-xl;
+    gap: 0.4rem;
     align-items: center;
     flex-wrap: wrap;
 
     .post-tag {
         display: inline-flex;
-        background-color: $gray-200;
-        padding: $space-sm $space-md;
-        gap: $space-sm;
-
-        border-radius: $r-lg;
+        padding: 0.25rem 0.7rem;
+        gap: 0.3rem;
+        border-radius: 20px;
         align-items: center;
+        font-family: 'RIDIBatang', serif;
+        font-size: 0.8rem;
+        color: #4B4038;
+        border: 1px solid #E8E0D5;
 
         .post-tag-delete {
             border: none;
-            color: inherit;
+            color: #8D6E63;
             cursor: pointer;
-            padding: 0 $space-sm;
+            padding: 0 0.2rem;
             background-color: transparent;
             font-size: 10px;
+
+            &:hover { color: #4B4038; }
         }
     }
 
     .btn.post-tag-add {
-        border: 1px solid $gray-200;
-        padding: $space-sm $space-md;
-        color: $gray-500;
-        gap: $space-md;
-
+        border: 1px dashed #D6C6B0;
+        padding: 0.3rem 0.7rem;
+        color: #8D6E63;
+        border-radius: 16px;
+        font-size: 0.75rem;
     }
 
     .post-tag-input {
-        border-radius: $r-lg;
-        padding: $space-sm $space-md;
+        border-radius: 16px;
+        padding: 0.3rem 0.6rem;
         min-width: 150px;
-        border: 1px solid $gray-200;
+        border: none;
+        border-bottom: 1px dashed #D6C6B0;
+        background: transparent;
+        font-family: 'RIDIBatang', serif;
+        font-size: 0.8rem;
+        color: #4B4038;
+        outline: none;
+
+        &::placeholder { color: #D6C6B0; }
+        &:focus { border-bottom-color: #8D6E63; }
     }
 }
 
-
 .post-list {
-    margin-top: $space-xl;
+    margin-top: 1.5rem;
     display: flex;
     flex-direction: column;
-    gap: $space-xl;
+    gap: 1rem;
 }
 
 .post-card article {
-    border: 1px solid $gray-100;
+    border: 1px solid #E8E0D5;
     display: flex;
-    padding: $space-lg;
-    border-radius: $r-md;
-    color: $bg;
-    gap: $space-lg;
+    padding: 1rem;
+    border-radius: 8px;
+    color: #4B4038;
+    gap: 1rem;
     justify-content: space-between;
+    background: #fff;
 
-    &:hover {
-        background-color: $purple-3;
-    }
+    &:hover { background: #f7f2ea; }
 
     .post-card-body {
         flex: 1;
 
         .post-category {
-            color: $purple;
-            font-weight: $fw-bold;
+            color: #8D6E63;
+            font-weight: 700;
+            font-size: 0.8rem;
         }
 
         .post-title {
-            margin: $space-md 0;
-            font-size: $text-lg;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
             display: -webkit-box;
-            -webkit-line-clamp: 1; // 줄 수
+            -webkit-line-clamp: 1;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            color: #4B4038;
         }
 
         .post-content {
             display: -webkit-box;
-            -webkit-line-clamp: 2; // 줄 수
+            -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            margin-bottom: $space-md;
+            margin-bottom: 0.5rem;
+            color: #8D6E63;
+            font-size: 0.85rem;
         }
     }
 
     .img-wrap {
-        background-color: $gray-50;
-        height: 200px;
-        width: 300px;
+        background-color: #f7f2ea;
+        height: 160px;
+        width: 240px;
         overflow: hidden;
-        border-radius: $r-sm;
+        border-radius: 4px;
 
         img {
             height: 100%;
@@ -102,18 +114,90 @@
             object-fit: cover;
         }
     }
+}
 
-    @media screen and (max-width:$container-sm) {
-        flex-direction: column-reverse;
+.img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    background: #f7f2ea;
+    border: 2px dashed #D6C6B0;
+    border-radius: 4px;
 
-        .img-wrap {
-            width: 100%;
-            min-height: 300px;
+    .img-placeholder-text {
+        font-size: 0.7rem;
+        color: #D6C6B0;
+        font-family: 'RIDIBatang', serif;
+    }
+}
 
 
-        }
+/* 태그 전역 스타일 강화 */
+.post-tag {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 0.2rem 0.7rem !important;
+  gap: 0.3rem;
+  border-radius: 20px !important;
+  font-family: "RIDIBatang", serif;
+  font-size: 0.75rem;
+  color: #4B4038;
+  border: 1px solid #E8E0D5 !important;
 
+  .post-tag-delete {
+    border: none;
+    background: transparent;
+    color: #8D6E63;
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 0 0.15rem;
+    line-height: 1;
+    margin-left: 0.1rem;
+    font-weight: 300;
+
+    &:hover { color: #4B4038; }
+  }
+}
+
+
+/* 태그 필터 바 */
+.tag-filter {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+
+  &__item {
+    font-family: "RIDIBatang", serif;
+    font-size: 0.78rem;
+    color: #8D6E63;
+    background: transparent;
+    border: 1px solid #E8E0D5;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      background: rgba(214, 198, 176, 0.25);
+      border-color: #D6C6B0;
+      color: #4B4038;
     }
 
+    &--active {
+      background: #D6C6B0;
+      border-color: #8D6E63;
+      color: #4B4038;
+      font-weight: 700;
 
+      &:hover {
+        background: #D6C6B0;
+        border-color: #8D6E63;
+        color: #4B4038;
+      }
+    }
+  }
 }

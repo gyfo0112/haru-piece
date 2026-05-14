@@ -1,33 +1,24 @@
-import { useMemo } from "react"    
+import { useMemo } from "react"
 
-const useFilteredPosts =(posts, selectedTag,searchKeyword)=>{
-    return useMemo(()=>{
+const useFilteredPosts = (posts, selectedCategory, searchKeyword) => {
+  return useMemo(() => {
+    const keyword = searchKeyword.toLowerCase().trim()
 
-        const keyword = searchKeyword.toLowerCase().trim()
-        const filteredByTag =
-            selectedTag === '전체'
-                ? posts
-                : posts.filter((post) =>
-                    post.tags.includes(selectedTag)
-                )
-        
-        
-        const filtered = filteredByTag.filter((post) => {
-         
-        
-            if (!keyword) return true
-        
-        
-            return (
-                post.title.toLowerCase().includes(keyword) ||
-                post.content.toLowerCase().includes(keyword)
-            )
-        })
+    const filteredByCat =
+      selectedCategory === "전체"
+        ? posts
+        : posts.filter((post) => post.category === selectedCategory)
 
-        return filtered
+    const filtered = filteredByCat.filter((post) => {
+      if (!keyword) return true
+      return (
+        post.title.toLowerCase().includes(keyword) ||
+        post.content.toLowerCase().includes(keyword)
+      )
+    })
 
-    },[posts,selectedTag,searchKeyword])
+    return filtered
+  }, [posts, selectedCategory, searchKeyword])
 }
 
 export default useFilteredPosts
-    

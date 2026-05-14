@@ -1,24 +1,35 @@
-@use "@/styles/variables" as *;
-
+@font-face {
+  font-family: "RIDIBatang";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
 
 .profile-section {
-    .inner {
-        max-width: $container-md;
+  min-height: calc(100vh - 40px);
+  padding-top: 65px;
+  background: #FDFCF6;
+  font-family: "RIDIBatang", serif;
 
-        main {
-            display: flex;
-            gap: $space-md;
+  .inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 2rem;
 
-            .left {
-                min-width: $container-xs;
-                display: flex;
-                flex-direction: column;
-                gap: $space-md;
-            }
+    main {
+      display: flex;
+      gap: 1.5rem;
 
-            @media screen and (max-width:$container-lg) {
-                flex-direction: column;
-            }
-        }
+      .left {
+        min-width: 280px;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+
+      @media screen and (max-width: 768px) {
+        flex-direction: column;
+      }
     }
+  }
 }

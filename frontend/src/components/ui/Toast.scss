@@ -1,0 +1,32 @@
+.toast {
+  position: fixed;
+  top: 75px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: #4B4038;
+  color: #fff;
+  font-family: 'RIDIBatang', serif;
+  font-size: 0.95rem;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+
+  &--show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  &--error {
+    background: #4B4038;
+    border-left: 4px solid #ff6b6b;
+  }
+
+  &--success {
+    background: #4B4038;
+    border-left: 4px solid #22c55e;
+  }
+}

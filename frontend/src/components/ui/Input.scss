@@ -1,49 +1,20 @@
-@use "@/styles/variables" as *;
-.input-group{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+.input-field {
+  width: 100%;
+  font-family: 'RIDIBatang', serif;
+  font-size: 0.95rem;
+  color: #4B4038;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #8D6E63;
+  padding: 0.7rem 0.3rem;
+  outline: none;
+  border-radius: 0;
 
+  &::placeholder {
+    color: #D6C6B0;
+  }
 
-    .input-field{
-        width: 100%;
-        padding:$space-sm $space-md;
-        border: none;
-        border-radius: 0;
-        background-color: transparent;
-        border-bottom: 1px solid $line;
-        color:$fg;
-        font-size: $text-sm;
-        outline: none;
-        transition: $ease;
-
-
-        &::placeholder{
-            color:$muted;
-        }
-        &:focus{
-            border-color: $purple;
-            background: $bg-hover;
-            box-shadow:  0 0 0 2px rgba($purple ,.15);
-        }
-    }
-}
-.input-post {
-    border-bottom: 1px solid $purple;
-    box-shadow: none;
-    .input-field {
-        caret-color: $purple;
-        font-size: $text-xl;
-        color: $gray-600;
-        
-        &::placeholder{
-            color:$gray-200;
-            font-size: $text-xl;
-        }
-        &:focus{
-            
-            box-shadow: none;
-        }
-    }
+  &:focus {
+    border-bottom-color: #4B4038;
+  }
 }

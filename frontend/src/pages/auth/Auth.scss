@@ -1,47 +1,215 @@
-@use "@/styles/variables" as *;
+@font-face {
+  font-family: 'RIDIBatang';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
 
-.auth {
-    height: 100vh;
+.auth-page {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  overflow: hidden;
+  background-image: url('/images/landing.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'RIDIBatang', serif;
+}
 
-    .inner {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
+.auth-card-wrap {
+  position: relative;
+  width: 780px;
+}
 
-        .auth-box {
-            // flex: 1;
-            width: 100%;
+/* 제목: login.png 테이프 위에 텍스트만 올리기 */
+.auth-title-tape {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
 
-            nav {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-        }
+  span {
+    font-family: 'RIDIBatang', serif;
+    font-size: 2.2rem;
+    color: #4B4038;
+    font-weight: bold;
+  }
+}
 
-        .auth-form {
-            margin: $space-lg 0;
-            width: 100%;
+.auth-card-img {
+  width: 100%;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
 
-            .input-group {
-                padding: $space-sm 0;
-            }
+.auth-back-btn {
+  position: absolute;
+  top: 17%;
+  left: 24%;
+  background: none;
+  border: none;
+  color: #4B4038;
+  font-family: 'RIDIBatang', serif;
+  font-size: 1.15rem;
+  cursor: pointer;
+  padding: 0;
+  z-index: 3;
 
-            .auth-btn-wrap {
-                margin-top: $space-lg;
-            }
-        }
+  &:hover { opacity: 0.7; }
+}
 
-        .auth-now {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: $space-md;
+/* 폼: 검은 영역 */
+.auth-form-overlay {
+  position: absolute;
+  top: 23%;
+  left: 24%;
+  right: 24%;
+  bottom: 24%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+  z-index: 2;
 
-            span {
-                color: $muted;
-            }
-        }
-    }
+  &.signup {
+    padding: 0.7rem 2rem;
+  }
+}
+
+.auth-field {
+  margin-bottom: 1.3rem;
+
+  label {
+    display: block;
+    font-family: 'RIDIBatang', serif;
+    font-size: 1.25rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+  }
+
+  input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    font-family: 'RIDIBatang', serif;
+    font-size: 1rem;
+    padding: 0.4rem 0;
+    outline: none;
+
+    &::placeholder { color: rgba(255,255,255,0.35); }
+    &:focus { border-bottom-color: rgba(255,255,255,0.8); }
+  }
+}
+
+.auth-find {
+  text-align: right;
+  margin-top: 0.5rem;
+
+  span {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    &:hover { color: rgba(255,255,255,0.8); }
+  }
+}
+
+.auth-error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* 하단 버튼 영역 */
+.auth-buttons {
+  position: absolute;
+  bottom: 6%;
+  right: 22%;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  z-index: 3;
+}
+
+.auth-btn-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover { transform: translateY(-2px); }
+  &:active { transform: translateY(0); }
+}
+
+.auth-btn-img {
+  height: 140px;
+  display: block;
+  transform: rotate(-4deg);
+}
+
+.auth-btn-text {
+  position: absolute;
+  font-family: 'RIDIBatang', serif;
+  font-size: 1.35rem;
+  color: #4B4038;
+  font-weight: bold;
+  z-index: 1;
+  transform: rotate(0deg);
+}
+
+
+
+
+.auth-kakao-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0.4rem;
+  color: #D6C6B0;
+  font-size: 0.72rem;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #E8E0D5;
+  }
+
+  span {
+    white-space: nowrap;
+    font-family: RIDIBatang, serif;
+  }
+}
+
+.auth-kakao-btn {
+  width: 100%;
+  font-family: RIDIBatang, serif;
+  font-size: 0.85rem;
+  color: #3C1E08;
+  background: #FEE500;
+  border: none;
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+
+  &:hover {
+    background: #F5D900;
+    transform: translateY(-1px);
+  }
+
+  &:active { transform: translateY(0); }
 }

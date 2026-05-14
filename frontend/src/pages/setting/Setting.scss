@@ -1,0 +1,267 @@
+@font-face {
+  font-family: "RIDIBatang";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.setting-section {
+  min-height: calc(100vh - 40px);
+  padding-top: 65px;
+  background: #FDFCF6;
+  font-family: "RIDIBatang", serif;
+
+  .inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 2rem;
+  }
+}
+
+/* 설정 카드 */
+.setting-card {
+  background: #fff;
+  border: 1px solid #E8E0D5;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 1px 2px 8px rgba(75, 64, 56, 0.06);
+
+  &__title {
+    font-family: "RIDIBatang", serif;
+    font-size: 1.1rem;
+    color: #4B4038;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  &__desc {
+    font-size: 0.78rem;
+    color: #8D6E63;
+    margin-bottom: 1rem;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  &--danger {
+    border-color: rgba(255, 107, 107, 0.2);
+
+    .setting-card__title {
+      color: #d9534f;
+    }
+
+    .setting-card__desc {
+      color: #d9534f;
+      opacity: 0.7;
+    }
+  }
+}
+
+/* 입력 필드 */
+.setting-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  label {
+    font-family: "RIDIBatang", serif;
+    font-size: 0.85rem;
+    color: #4B4038;
+    font-weight: 700;
+  }
+
+  input {
+    width: 100%;
+    font-family: "RIDIBatang", serif;
+    font-size: 0.88rem;
+    color: #4B4038;
+    background: #f7f2ea;
+    border: 1px solid #E8E0D5;
+    border-radius: 20px;
+    padding: 0.5rem 0.8rem;
+    outline: none;
+
+    &:focus { border-color: #8D6E63; }
+    &::placeholder { color: #D6C6B0; }
+  }
+}
+
+/* 버튼 */
+.setting-btn {
+  font-family: "RIDIBatang", serif;
+  font-size: 0.88rem;
+  padding: 0.55rem 1.5rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  width: fit-content;
+
+  &--primary {
+    color: #FDFCF6;
+    background: #4B4038;
+    align-self: flex-end;
+
+    &:hover { background: #8D6E63; }
+  }
+
+  &--danger {
+    color: #d9534f;
+    background: transparent;
+    border: 1px solid rgba(255, 107, 107, 0.4);
+
+    &:hover {
+      background: rgba(255, 107, 107, 0.08);
+      border-color: #d9534f;
+    }
+  }
+
+  &--cancel {
+    color: #8D6E63;
+    background: transparent;
+    border: 1px solid #E8E0D5;
+
+    &:hover {
+      background: rgba(214, 198, 176, 0.15);
+      border-color: #8D6E63;
+    }
+  }
+
+  &--danger-confirm {
+    color: #fff;
+    background: #d9534f;
+
+    &:hover { background: #c9302c; }
+  }
+}
+
+/* 탈퇴 확인 */
+.setting-delete-confirm {
+  &__text {
+    font-size: 0.85rem;
+    color: #d9534f;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+
+  &__btns {
+    display: flex;
+    gap: 0.6rem;
+  }
+}
+
+/* 앱 정보 */
+.setting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+
+    & + & {
+      border-top: 1px dotted #f0e8dc;
+    }
+  }
+
+  &__label {
+    font-size: 0.85rem;
+    color: #8D6E63;
+  }
+
+  &__value {
+    font-size: 0.85rem;
+    color: #4B4038;
+    font-weight: 700;
+    text-align: right;
+  }
+}
+
+.setting-section {
+  .toast {
+    top: 85px;
+  }
+}
+
+.setting-backup-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.setting-backup-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  background: #f7f2ea;
+  border-radius: 8px;
+  border: 1px solid #E8E0D5;
+
+  &__icon {
+    font-size: 1.3rem;
+    width: 36px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  &__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+
+    strong {
+      font-family: "RIDIBatang", serif;
+      font-size: 0.88rem;
+      color: #4B4038;
+      font-weight: 700;
+    }
+
+    span {
+      font-size: 0.72rem;
+      color: #8D6E63;
+    }
+  }
+}
+
+.setting-btn--outline {
+  font-family: "RIDIBatang", serif;
+  font-size: 0.82rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #4B4038;
+  background: transparent;
+  border: 1px solid #D6C6B0;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background: #D6C6B0;
+    border-color: #8D6E63;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+
+.setting-restore-result {
+  padding: 0.6rem 0.8rem;
+  background: rgba(214, 198, 176, 0.2);
+  border-radius: 8px;
+  border: 1px solid #E8E0D5;
+  font-family: "RIDIBatang", serif;
+  font-size: 0.85rem;
+  color: #4B4038;
+}

@@ -1,20 +1,23 @@
- @use "@/styles/variables" as *;
+.pages-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed #E8E0D5;
+  position: relative;
+  background: none !important;
+  background-color: transparent !important;
 
- .pages-header {
-     display: flex;
-     justify-content: space-between;
-     align-items: center;
-     margin-bottom: $space-lg;
-     position: relative;
-     background-color: $fg;
+  .pages-title {
+    font-family: "RIDIBatang", serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #4B4038;
+  }
 
-     .pages-title {
-         font-size: $text-xl;
-         font-weight: $fw-bold;
-
-     }
-
-     .btn.primary {
-         width: auto;
-     }
- }
+  .btn {
+    font-family: "RIDIBatang", serif;
+    border-radius: 20px;
+  }
+}

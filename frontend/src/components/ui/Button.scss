@@ -1,76 +1,65 @@
-@use "@/styles/variables" as *;
-
 .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    gap: $btn-gap;
-    padding: $btn-padding-y $btn-padding-x;
-    border-radius: $r-lg;
-    border: 1px solid transparent;
-    font-size: $btn-font-size;
-    font-weight: $btn-font-weight;
-    color: $fg;
-    cursor: pointer;
-    transition: $ease;
-    background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "RIDIBatang", serif;
+  font-size: 0.85rem;
+  color: #8D6E63;
+  background: transparent;
+  border: none;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 20px;
 
-    img {
-        width: $btn-icon-size;
-        transition: transform $ease;
-    }
+  &:hover {
+    background: rgba(214, 198, 176, 0.3);
+    color: #4B4038;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.primary {
+    color: #FDFCF6;
+    background: #4B4038;
+    border-radius: 20px;
 
     &:hover {
+      background: #8D6E63;
+    }
+  }
 
-        transform: translateX($btn-icon-move);
+  &.wh {
+    color: #8D6E63;
+    background: transparent;
+    border: 1px solid #D6C6B0;
+    border-radius: 20px;
 
-        img {
-            transform: translateX($btn-icon-move);
-        }
+    &:hover {
+      background: rgba(214, 198, 176, 0.2);
+      border-color: #8D6E63;
+      color: #4B4038;
     }
+  }
 
-    &.intro {
-        border: 1px solid $purple;
-        background: linear-gradient(90deg,
-                $purple,
-                $purple-2 );
+  &.sq {
+    background: transparent;
+    border-radius: 20px;
 
-        &:hover {
-            background: linear-gradient(-90deg,
-                    $purple,
-                    $purple-2 );
-            box-shadow: $shadow-intro;
+    &:hover {
+      background: rgba(214, 198, 176, 0.35);
+      color: #4B4038;
+    }
+  }
 
-        }
-    }
-    &.primary {
-        background: linear-gradient(90deg,
-      $purple,
-      $purple-2 );
-      width: 100%;
-      &:hover {
-        transform: translateY(0);
-        box-shadow: $shadow-sm;
-      }
-    }
-    &.delete,
-    &.cancel {
-        background-color: $error;
-    }
-    &.save {
-        background-color: $success;
-    }
-    &.back,
-    &.bl {
-        color:$gray-50
-    }
-    &.wh {
-        color:$gray-800
-    }
-    &.edit {
-        background-color: $warning;
-    }
-    
+  img {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
 
+  white-space: nowrap;
 }

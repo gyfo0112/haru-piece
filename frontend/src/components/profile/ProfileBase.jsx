@@ -152,9 +152,9 @@ const ProfileBase = () => {
           disabled
         />
         {member.emailVerified ? (
-          <div>✓ 인증됨</div>
+          <div style={{background:"rgba(214,198,176,0.35)",color:"#4B4038"}}>✓ 인증됨</div>
         ) : (
-          <div>미인증</div>
+          <div style={{background:"rgba(255,107,107,0.1)",color:"#ff6b6b",border:"1px solid rgba(255,107,107,0.3)"}}>미인증</div>
         )}
         <p className='hint'>로그인 및 알림 수신에 사용됩니다.</p>
       </div>
@@ -189,7 +189,7 @@ const ProfileBase = () => {
               className="cancel" />
           </>
         ) : (
-          <Button text="내 정보 수정하기" className="edit" onClick={startEdit}/>
+          <Button text="내 정보 수정하기" className="primary" onClick={startEdit}/>
 
         )}
       </div>
